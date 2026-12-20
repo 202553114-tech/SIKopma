@@ -1,0 +1,16 @@
+digraph G {
+  rankdir=LR; fontname="Helvetica"; nodesep=0.5; ranksep=0.9;
+  node [shape=plaintext, fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=9, arrowhead=crow, arrowtail=tee, dir=both];
+
+  kasir [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3"><tr><td bgcolor="#FCE4EC"><b>kasir</b></td></tr><tr><td align="left"><u>id</u> INT PK</td></tr><tr><td align="left">username VARCHAR(30) UNIQUE</td></tr><tr><td align="left">password CHAR(64) (SHA-256)</td></tr><tr><td align="left">nama VARCHAR(80)</td></tr></table>>];
+  pelanggan [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3"><tr><td bgcolor="#E8F0FE"><b>pelanggan</b></td></tr><tr><td align="left"><u>id</u> INT PK AI</td></tr><tr><td align="left">nama VARCHAR(80)</td></tr><tr><td align="left">no_hp VARCHAR(15)</td></tr><tr><td align="left">jenis ENUM(UMUM, ANGGOTA)</td></tr><tr><td align="left">alamat VARCHAR(150) NULL</td></tr><tr><td align="left">nim VARCHAR(20) UNIQUE NULL</td></tr><tr><td align="left">prodi VARCHAR(60) NULL</td></tr></table>>];
+  produk [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3"><tr><td bgcolor="#FFF8E1"><b>produk</b></td></tr><tr><td align="left"><u>kode</u> VARCHAR(10) PK</td></tr><tr><td align="left">nama VARCHAR(80)</td></tr><tr><td align="left">jenis ENUM(SATUAN, TIMBANG)</td></tr><tr><td align="left">harga BIGINT</td></tr><tr><td align="left">stok DECIMAL(10,2)</td></tr></table>>];
+  penjualan [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3"><tr><td bgcolor="#F1F8E9"><b>penjualan</b></td></tr><tr><td align="left"><u>no_nota</u> VARCHAR(20) PK</td></tr><tr><td align="left">tanggal DATETIME</td></tr><tr><td align="left">id_pelanggan INT FK</td></tr><tr><td align="left">id_kasir INT FK</td></tr><tr><td align="left">total_bruto, diskon, total_bayar BIGINT</td></tr><tr><td align="left">status ENUM(SELESAI, BATAL)</td></tr></table>>];
+  detail [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="3"><tr><td bgcolor="#F1F8E9"><b>detail_penjualan</b></td></tr><tr><td align="left"><u>id</u> INT PK AI</td></tr><tr><td align="left">no_nota VARCHAR(20) FK</td></tr><tr><td align="left">kode_produk VARCHAR(10) FK</td></tr><tr><td align="left">jumlah DECIMAL(10,2)</td></tr><tr><td align="left">harga_satuan BIGINT</td></tr><tr><td align="left">subtotal BIGINT</td></tr></table>>];
+
+  pelanggan -> penjualan [label="1 : N"];
+  kasir -> penjualan [label="1 : N"];
+  penjualan -> detail [label="1 : N"];
+  produk -> detail [label="1 : N"];
+}

@@ -1,0 +1,27 @@
+digraph G {
+  rankdir=TB; fontname="Helvetica"; nodesep=0.4; ranksep=0.7;
+  node [shape=record, fontname="Helvetica", fontsize=10, style=filled, fillcolor="#FFFFFF"];
+  edge [fontname="Helvetica", fontsize=9];
+
+  Pelanggan [label="{«abstract»\nPelanggan|- id: int\l- nama: String\l- noHp: String\l|+ getJenis(): String \{abstract\}\l+ getBatasItem(): int \{abstract\}\l+ hitungDiskon(totalBruto: long): long \{abstract\}\l+ getAlamat() / getNim() / getProdi()\l}", fillcolor="#E8F0FE"];
+  Umum [label="{Umum|- alamat: String\l|+ getJenis()  «override»\l+ getBatasItem(): 5  «override»\l+ hitungDiskon(): 0  «override»\l}", fillcolor="#F1F8E9"];
+  Anggota [label="{AnggotaKoperasi|- nim: String\l- prodi: String\l|+ getJenis()  «override»\l+ getBatasItem(): 10  «override»\l+ hitungDiskon(): 10% maks 25.000  «override»\l}", fillcolor="#F1F8E9"];
+
+  Produk [label="{«abstract»\nProduk|- kode: String\l- nama: String\l- harga: long\l- stok: double\l|+ getJenis(): String \{abstract\}\l+ getSatuan(): String \{abstract\}\l+ validasiJumlah(jumlah: double) \{abstract\}\l+ hitungSubtotal(jumlah: double): long \{abstract\}\l}", fillcolor="#E8F0FE"];
+  Satuan [label="{ProdukSatuan||+ validasiJumlah(): bulat \>= 1  «override»\l+ hitungSubtotal(): harga x jumlah  «override»\l}", fillcolor="#FFF8E1"];
+  Timbang [label="{ProdukTimbang||+ validasiJumlah(): \>= 0,1 kg  «override»\l+ hitungSubtotal(): harga x kg,\l   bulat Rp100  «override»\l}", fillcolor="#FFF8E1"];
+
+  Kasir [label="{Kasir|- id: int\l- username: String\l- nama: String\l}", fillcolor="#FCE4EC"];
+  Penjualan [label="{Penjualan|- noNota: String\l- tanggal: LocalDateTime\l- status: String\l- pelanggan: Pelanggan\l- kasir: Kasir\l- detail: List\<DetailPenjualan\>\l|+ getTotalBruto(): long\l+ getDiskon(): long\l+ getTotalBayar(): long\l}", fillcolor="#FCE4EC"];
+  Detail [label="{DetailPenjualan|- produk: Produk\l- jumlah: double\l- hargaSatuan: long\l|+ getSubtotal(): long\l}", fillcolor="#FCE4EC"];
+
+  Umum -> Pelanggan [arrowhead=empty];
+  Anggota -> Pelanggan [arrowhead=empty];
+  Satuan -> Produk [arrowhead=empty];
+  Timbang -> Produk [arrowhead=empty];
+
+  Penjualan -> Pelanggan [arrowtail=odiamond, arrowhead=none, dir=back, label="aggregation", constraint=true];
+  Penjualan -> Kasir [arrowhead=vee, label="association"];
+  Penjualan -> Detail [arrowtail=diamond, arrowhead=none, dir=back, label="composition 1..*"];
+  Detail -> Produk [arrowhead=vee, label="mengacu"];
+}
